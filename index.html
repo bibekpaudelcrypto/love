@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Be My Valentine 💘</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      font-family: "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+    }
+
+    .container {
+      text-align: center;
+      z-index: 2;
+      padding: 20px;
+      max-width: 600px;
+    }
+
+    h1 {
+      font-size: 2.6rem;
+      margin-bottom: 20px;
+      text-shadow: 0 6px 15px rgba(0,0,0,0.3);
+    }
+
+    .timer {
+      font-size: 1.2rem;
+      margin-bottom: 25px;
+    }
+
+    .buttons {
+      position: relative;
+      height: 140px;
+    }
+
+    .btn {
+      padding: 15px 40px;
+      font-size: 1.2rem;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    }
+
+    .yes {
+      background: #ff2e63;
+      color: white;
+    }
+
+    .no {
+      background: white;
+      color: #ff2e63;
+      position: absolute;
+      left: 60%;
+      top: 0;
+    }
+
+    .content {
+      display: none;
+      animation: fadeIn 1s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .typewriter {
+      font-size: 1.6rem;
+      min-height: 120px;
+    }
+
+    .share {
+      margin-top: 20px;
+      background: #25D366;
+      color: white;
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      font-size: 20px;
+      animation: float 6s linear infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-110vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ❤️ Romantic Love Music -->
+<audio id="music" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+  <h1>Dear Iksha</h!>
+    <h1>Will you be my Valentine? 💘</h1>
+
+  <div class="timer" id="countdown"></div>
+
+  <div class="buttons" id="buttons">
+    <button class="btn yes" onclick="sayYes()">Yes 💖</button>
+    <button class="btn no" id="noBtn">No 💔</button>
+  </div>
+
+  <div class="content" id="content">
+    <!-- TYPEWRITER MESSAGE -->
+    <div class="typewriter" id="message"></div>
+
+    <!-- WHATSAPP SHARE -->
+    <!-- <button class="btn share" onclick="shareWhatsApp()">Share on WhatsApp 💬</button> -->
+  </div>
+</div>
+
+<script>
+  /* -------- NO BUTTON (STAYS INSIDE FRAME 😈) -------- */
+  const noBtn = document.getElementById("noBtn");
+
+  function moveNo() {
+    const padding = 20;
+
+    const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+    const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    noBtn.style.left = Math.max(padding, x) + "px";
+    noBtn.style.top = Math.max(padding, y) + "px";
+  }
+
+  noBtn.addEventListener("mouseover", moveNo);
+  noBtn.addEventListener("touchstart", moveNo);
+
+  /* -------- YES CLICK -------- */
+  function sayYes() {
+    document.getElementById("buttons").style.display = "none";
+    document.getElementById("content").style.display = "block";
+    document.getElementById("music").play();
+    startTyping();
+    setInterval(createHeart, 300);
+  }
+
+  /* -------- TYPEWRITER -------- */
+  const text =
+    "Yayyyy! 💞\n\n" +
+    "You just made my heart the happiest.\n" +
+    "Every smile of yours means the world to me.\n\n" +
+    "I Love You ❤️";
+
+  let index = 0;
+  function startTyping() {
+    const msg = document.getElementById("message");
+    if (index < text.length) {
+      msg.innerHTML += text.charAt(index) === "\n" ? "<br>" : text.charAt(index);
+      index++;
+      setTimeout(startTyping, 50);
+    }
+  }
+
+  /* -------- FLOATING HEARTS -------- */
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.textContent = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+  }
+
+//   /* -------- WHATSAPP SHARE -------- */
+//   function shareWhatsApp() {
+//     const message = encodeURIComponent(
+//       "I just said YES 💖 Happy Valentine’s Day! 🥰"
+//     );
+//     window.open(`https://wa.me/?text=${message}`, "_blank");
+//   }
+
+  /* -------- COUNTDOWN TIMER -------- */
+  const targetDate = new Date("Feb 14, 2026 00:00:00").getTime();
+
+  setInterval(() => {
+    const now = new Date().getTime();
+    const diff = targetDate - now;
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const mins = Math.floor((diff / (1000 * 60)) % 60);
+
+    document.getElementById("countdown").innerHTML =
+      `⏳ Valentine’s Day in ${days}d ${hours}h ${mins}m`;
+  }, 1000);
+</script>
+
+</body>
+</html>
